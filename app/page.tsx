@@ -31,18 +31,18 @@ export default function HomePage() {
               sizes="100vw"
               className="object-cover object-center"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-charcoal via-charcoal/55 to-charcoal/5" />
-            <div className="absolute inset-x-0 bottom-0 px-6 pb-24">
-              <svg viewBox="0 0 128 13" width="112" height="11" className="block text-terracotta" aria-hidden role="presentation">
+            <div className="absolute inset-0 bg-gradient-to-t from-charcoal from-35% via-charcoal/80 via-72% to-charcoal/10" />
+            <div className="absolute inset-x-0 bottom-0 px-6 pb-24 [text-shadow:0_1px_14px_rgba(15,13,11,0.7)]">
+              <svg viewBox="0 0 128 13" width="112" height="11" className="block text-terracotta drop-shadow" aria-hidden role="presentation">
                 {Array.from({ length: 8 }).map((_, i) => (
                   <polygon key={i} points={`${i * 16},0 ${i * 16 + 16},0 ${i * 16 + 8},13`} fill="currentColor" />
                 ))}
               </svg>
-              <p className="eyebrow mt-3 !text-on-dark-soft">Mexican Kitchen &amp; Tequila Bar &middot; Alexandria, LA</p>
+              <p className="eyebrow mt-3 !text-on-dark">Mexican Kitchen &amp; Tequila Bar &middot; Alexandria, LA</p>
               <h1 className="mt-3 text-pretty text-[clamp(2.05rem,8.5vw,2.75rem)] leading-[1.04] text-on-dark">
                 Tacos, Tequila &amp; <span className="italic">New-Wave</span> Mexican Flavor in Alexandria
               </h1>
-              <p className="mt-4 max-w-md text-[0.95rem] leading-relaxed text-on-dark/85">
+              <p className="mt-4 max-w-md text-[0.95rem] leading-relaxed text-on-dark/90">
                 Street tacos, sizzling fajitas, fresh margaritas, and made-here sauces on
                 N MacArthur Drive.
               </p>
