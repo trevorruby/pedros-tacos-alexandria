@@ -18,71 +18,112 @@ export default function HomePage() {
     <>
       <RestaurantJsonLd />
 
-      {/* HERO - split editorial, food-led */}
+      {/* HERO */}
       <section className="relative overflow-hidden border-b border-line">
-        <div className="wrap-wide grid items-center gap-10 py-10 md:py-14 lg:grid-cols-[1.04fr_1fr] lg:gap-16 lg:py-20">
-          {/* COPY */}
-          <div className="order-2 lg:order-1">
-            <svg viewBox="0 0 128 13" width="116" height="12" className="block text-terracotta" aria-hidden role="presentation">
-              {Array.from({ length: 8 }).map((_, i) => (
-                <polygon key={i} points={`${i * 16},0 ${i * 16 + 16},0 ${i * 16 + 8},13`} fill="currentColor" />
-              ))}
-            </svg>
-            <p className="eyebrow mt-4">Issue No.01 &middot; Cocina Mexicana + Tequila Bar</p>
-            <h1 className="mt-4 text-pretty text-[clamp(2.25rem,5.4vw,4.25rem)] leading-[1.02] text-ink">
-              Alexandria&rsquo;s Tacos, Tequila &amp;{" "}
-              <span className="italic text-terracotta">New-Wave</span> Mexican Kitchen
-            </h1>
-            <p className="mt-5 max-w-xl text-lg leading-relaxed text-ink-soft">
-              Made-here sauces, sizzling plates, fresh margaritas, and Chicano-inspired
-              atmosphere on N MacArthur Drive.
-            </p>
-            <div className="mt-7 flex flex-wrap items-center gap-3">
-              <Link href="/menu" className="btn btn-primary">
-                <ForkKnife weight="fill" size={16} />
-                View the Menu
-              </Link>
+        {/* MOBILE - full-bleed food image, copy overlaid */}
+        <div className="lg:hidden">
+          <div className="relative h-[82vh] min-h-[560px] w-full">
+            <Image
+              src="/photos/street-tacos.jpg"
+              alt="Street tacos with al pastor, onion and cilantro at Pedro's."
+              fill
+              priority
+              sizes="100vw"
+              className="object-cover object-center"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-charcoal via-charcoal/55 to-charcoal/5" />
+            <div className="absolute inset-x-0 bottom-0 px-6 pb-24">
+              <svg viewBox="0 0 128 13" width="112" height="11" className="block text-terracotta" aria-hidden role="presentation">
+                {Array.from({ length: 8 }).map((_, i) => (
+                  <polygon key={i} points={`${i * 16},0 ${i * 16 + 16},0 ${i * 16 + 8},13`} fill="currentColor" />
+                ))}
+              </svg>
+              <p className="eyebrow mt-3 !text-on-dark-soft">Mexican Kitchen &amp; Tequila Bar &middot; Alexandria, LA</p>
+              <h1 className="mt-3 text-pretty text-[clamp(2.05rem,8.5vw,2.75rem)] leading-[1.04] text-on-dark">
+                Tacos, Tequila &amp; <span className="italic">New-Wave</span> Mexican Flavor in Alexandria
+              </h1>
+              <p className="mt-4 max-w-md text-[0.95rem] leading-relaxed text-on-dark/85">
+                Street tacos, sizzling fajitas, fresh margaritas, and made-here sauces on
+                N MacArthur Drive.
+              </p>
+              <div className="mt-6 flex flex-col gap-3">
+                <Link href="/menu" className="btn btn-primary w-full justify-center py-4 text-sm">
+                  <ForkKnife weight="fill" size={18} />
+                  View Menu
+                </Link>
+                <a
+                  href={site.directionsUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn w-full justify-center border border-on-dark/45 py-4 text-on-dark active:bg-on-dark/10"
+                >
+                  <NavigationArrow weight="fill" size={16} className="text-terracotta" />
+                  Get Directions
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* DESKTOP - split editorial */}
+        <div className="hidden lg:block">
+          <div className="wrap-wide grid items-center gap-16 py-20 lg:grid-cols-[1.04fr_1fr]">
+            <div>
+              <svg viewBox="0 0 128 13" width="116" height="12" className="block text-terracotta" aria-hidden role="presentation">
+                {Array.from({ length: 8 }).map((_, i) => (
+                  <polygon key={i} points={`${i * 16},0 ${i * 16 + 16},0 ${i * 16 + 8},13`} fill="currentColor" />
+                ))}
+              </svg>
+              <p className="eyebrow mt-4">Issue No.01 &middot; Cocina Mexicana + Tequila Bar</p>
+              <h1 className="mt-4 text-pretty text-[clamp(2.75rem,4.4vw,4.25rem)] leading-[1.02] text-ink">
+                Alexandria&rsquo;s Tacos, Tequila &amp;{" "}
+                <span className="italic text-terracotta">New-Wave</span> Mexican Kitchen
+              </h1>
+              <p className="mt-5 max-w-xl text-lg leading-relaxed text-ink-soft">
+                Made-here sauces, sizzling plates, fresh margaritas, and Chicano-inspired
+                atmosphere on N MacArthur Drive.
+              </p>
+              <div className="mt-7 flex flex-wrap items-center gap-3">
+                <Link href="/menu" className="btn btn-primary">
+                  <ForkKnife weight="fill" size={16} />
+                  View the Menu
+                </Link>
+                <a href={site.directionsUrl} target="_blank" rel="noopener noreferrer" className="btn btn-ghost">
+                  <NavigationArrow weight="fill" size={16} className="text-terracotta" />
+                  Get Directions
+                </a>
+              </div>
               <a
-                href={site.directionsUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn btn-ghost"
+                href={site.phoneHref}
+                className="link-slide mt-4 inline-flex items-center gap-2 text-sm font-semibold uppercase tracking-[0.14em] text-terracotta-deep"
               >
-                <NavigationArrow weight="fill" size={16} className="text-terracotta" />
-                Get Directions
+                <Phone weight="fill" size={14} />
+                Call to Order &middot; {site.phone}
               </a>
             </div>
-            <a
-              href={site.phoneHref}
-              className="link-slide mt-4 inline-flex items-center gap-2 text-sm font-semibold uppercase tracking-[0.14em] text-terracotta-deep"
-            >
-              <Phone weight="fill" size={14} />
-              Call to Order &middot; {site.phone}
-            </a>
-          </div>
 
-          {/* IMAGE COLLAGE - food star + exterior authenticity card */}
-          <div className="relative order-1 lg:order-2">
-            <div className="overflow-hidden rounded-frame border border-line shadow-lift">
-              <Image
-                src="/photos/street-tacos.jpg"
-                alt="Street tacos with al pastor, onion and cilantro at Pedro's."
-                width={1200}
-                height={900}
-                priority
-                sizes="(max-width: 1024px) 100vw, 50vw"
-                className="aspect-[4/3] w-full object-cover"
-              />
-            </div>
-            <div className="absolute -bottom-7 -left-7 hidden w-44 overflow-hidden rounded-frame border-4 border-bg shadow-lift lg:block">
-              <Image
-                src="/photos/exterior-sign.jpg"
-                alt="Pedro's storefront sign on N MacArthur Drive."
-                width={360}
-                height={480}
-                sizes="11rem"
-                className="aspect-[3/4] w-full object-cover"
-              />
+            <div className="relative">
+              <div className="overflow-hidden rounded-frame border border-line shadow-lift">
+                <Image
+                  src="/photos/street-tacos.jpg"
+                  alt="Street tacos with al pastor, onion and cilantro at Pedro's."
+                  width={1200}
+                  height={900}
+                  priority
+                  sizes="50vw"
+                  className="aspect-[4/3] w-full object-cover"
+                />
+              </div>
+              <div className="absolute -bottom-7 -left-7 w-44 overflow-hidden rounded-frame border-4 border-bg shadow-lift">
+                <Image
+                  src="/photos/exterior-sign.jpg"
+                  alt="Pedro's storefront sign on N MacArthur Drive."
+                  width={360}
+                  height={480}
+                  sizes="11rem"
+                  className="aspect-[3/4] w-full object-cover"
+                />
+              </div>
             </div>
           </div>
         </div>
