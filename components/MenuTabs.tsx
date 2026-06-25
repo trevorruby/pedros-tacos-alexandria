@@ -17,9 +17,9 @@ function RowItem({
 }) {
   return (
     <li className="py-5">
-      <div className="flex items-baseline gap-3">
+      <div className="flex flex-col gap-0.5 md:flex-row md:items-baseline md:gap-3">
         <h4 className="font-display text-[1.75rem] leading-[1.05] text-ink md:text-[1.875rem]">{name}</h4>
-        <span className="mb-2 flex-1 border-b border-dotted border-agave/60" aria-hidden />
+        <span className="mb-2 hidden flex-1 border-b border-dotted border-agave/60 md:block" aria-hidden />
         {price && <span className="tabular text-lg font-semibold text-terracotta-deep">${price}</span>}
       </div>
       {desc && <p className="mt-2 max-w-2xl text-[0.95rem] leading-relaxed text-ink-soft">{desc}</p>}
@@ -40,7 +40,7 @@ function Category({ category, index }: { category: MenuCategory; index: number }
   const isChips = category.style === "chips";
   const num = String(index + 1).padStart(2, "0");
   return (
-    <section className="mt-14 first:mt-0">
+    <section className="mt-16 first:mt-0 md:mt-20">
       <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 border-b border-line pb-3">
         <h3 className="flex items-baseline gap-3 text-3xl text-ink md:text-4xl">
           <span className="numeral text-xl opacity-80">{num}</span>
@@ -53,14 +53,16 @@ function Category({ category, index }: { category: MenuCategory; index: number }
       {category.note && <p className="mt-3 text-sm italic text-ink-soft">{category.note}</p>}
 
       {isChips ? (
-        <ul className="mt-6 grid gap-x-10 gap-y-4 sm:grid-cols-2 lg:grid-cols-3">
-          {category.items.map((it) => (
-            <li key={it.name} className="border-b border-line/70 pb-3">
-              <p className="font-semibold text-ink">{it.name}</p>
-              {it.desc && <p className="mt-0.5 text-sm text-ink-soft">{it.desc}</p>}
-            </li>
-          ))}
-        </ul>
+        <div className="mt-6 rounded-card border border-line bg-surface/60 p-5 md:p-7">
+          <ul className="grid gap-x-10 gap-y-4 sm:grid-cols-2 lg:grid-cols-3">
+            {category.items.map((it) => (
+              <li key={it.name} className="border-b border-line/70 pb-3">
+                <p className="font-semibold text-ink">{it.name}</p>
+                {it.desc && <p className="mt-0.5 text-sm text-ink-soft">{it.desc}</p>}
+              </li>
+            ))}
+          </ul>
+        </div>
       ) : (
         <ul className="mt-2 divide-y divide-line md:grid md:grid-cols-2 md:gap-x-14 md:divide-y-0">
           {category.items.map((it) => (
@@ -88,7 +90,11 @@ export function MenuTabs({ groups }: { groups: MenuGroup[] }) {
 
   return (
     <div>
-      <div role="tablist" aria-label="Menu sections" className="flex justify-center gap-10 border-b border-line">
+      <div
+        role="tablist"
+        aria-label="Menu sections"
+        className="sticky top-[52px] z-30 -mx-6 flex justify-center gap-8 border-b border-line bg-bg/95 px-6 pt-3 backdrop-blur-md md:-mx-10 md:gap-10 md:px-10"
+      >
         {groups.map((g) => {
           const isActive = g.id === active;
           return (
@@ -101,7 +107,7 @@ export function MenuTabs({ groups }: { groups: MenuGroup[] }) {
               tabIndex={isActive ? 0 : -1}
               onClick={() => setActive(g.id)}
               onKeyDown={onTabKey}
-              className={`-mb-px border-b-2 pb-4 text-sm font-semibold uppercase tracking-[0.18em] transition-colors ${
+              className={`-mb-px flex min-h-[48px] items-center border-b-2 text-sm font-semibold uppercase tracking-[0.18em] transition-colors ${
                 isActive
                   ? "border-terracotta text-terracotta-deep"
                   : "border-transparent text-ink-soft hover:text-ink"
@@ -126,7 +132,7 @@ export function MenuTabs({ groups }: { groups: MenuGroup[] }) {
         <div className="mx-auto mt-10 max-w-2xl text-center">
           <p className="text-ink-soft">{group.blurb}</p>
           {group.note && (
-            <p className="mx-auto mt-4 max-w-xl border-y border-line py-3 text-sm font-medium text-ink">
+            <p className="mx-auto mt-4 max-w-xl border-y border-line py-3 text-left text-sm font-medium text-ink md:text-center">
               {group.note}
             </p>
           )}

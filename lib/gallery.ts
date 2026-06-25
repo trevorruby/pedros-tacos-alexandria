@@ -2,9 +2,8 @@
 
 export type Photo = { src: string; alt: string };
 
-/** Home "Las Favoritas" zig-zag feature rail. Prices are real where on the menu;
- *  quesabirria and flautas are not on the transcribed lunch menu, so no price.
- *  `portrait` flags a tall source so the frame matches it instead of cropping. */
+/** Home "Las Favoritas" feature cards. Prices are real where on the menu;
+ *  quesabirria and flautas are not on the transcribed lunch menu, so no price. */
 export type Feature = {
   n: string;
   name: string;
@@ -12,7 +11,6 @@ export type Feature = {
   price?: string;
   src: string;
   alt: string;
-  portrait?: boolean;
 };
 
 export const featureRail: Feature[] = [
@@ -45,7 +43,6 @@ export const featureRail: Feature[] = [
     desc: "Rolled and fried, finished with crema, cotija and a fresh pico de gallo.",
     src: "/photos/flautas.jpg",
     alt: "A plate of crispy flautas with crema and cotija.",
-    portrait: true,
   },
 ];
 

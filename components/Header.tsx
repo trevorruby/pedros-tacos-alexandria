@@ -15,7 +15,7 @@ export function Header() {
   const { scrollY } = useScroll();
 
   useMotionValueEvent(scrollY, "change", (y) => {
-    setScrolled(y > 80);
+    setScrolled(y > 8);
   });
 
   return (
@@ -59,7 +59,7 @@ export function Header() {
         {/* Desktop phone CTA - ghost that fills terracotta on hover */}
         <a
           href={site.phoneHref}
-          className="hidden items-center gap-2 rounded-frame border border-line px-4 py-2.5 text-[0.74rem] font-semibold uppercase tracking-[0.16em] text-ink transition-colors duration-200 hover:border-terracotta hover:bg-terracotta hover:text-on-dark md:inline-flex"
+          className="hidden items-center gap-2 rounded-frame bg-terracotta px-4 py-2.5 text-[0.74rem] font-semibold uppercase tracking-[0.16em] text-on-dark shadow-soft transition-colors duration-200 hover:bg-terracotta-deep md:inline-flex"
         >
           <Phone weight="fill" size={15} />
           {site.phone}
@@ -70,7 +70,7 @@ export function Header() {
           <a
             href={site.phoneHref}
             aria-label={`Call ${site.name}`}
-            className="grid h-10 w-10 place-items-center rounded-frame bg-terracotta text-on-dark"
+            className="grid h-11 w-11 place-items-center rounded-frame bg-terracotta text-on-dark"
           >
             <Phone weight="fill" size={18} />
           </a>
@@ -79,7 +79,7 @@ export function Header() {
             onClick={() => setOpen((v) => !v)}
             aria-label={open ? "Close menu" : "Open menu"}
             aria-expanded={open}
-            className="grid h-10 w-10 place-items-center rounded-frame border border-line text-ink"
+            className="grid h-11 w-11 place-items-center rounded-frame border border-line text-ink"
           >
             {open ? <X size={20} weight="bold" /> : <List size={20} weight="bold" />}
           </button>

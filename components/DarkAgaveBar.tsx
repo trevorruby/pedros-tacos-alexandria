@@ -31,7 +31,7 @@ export function DarkAgaveBar() {
 
       <div className="wrap relative text-center">
         <span className="numeral block text-6xl text-on-dark/15 md:text-8xl" aria-hidden>
-          03
+          02
         </span>
         <h2 className="mt-2 text-5xl text-on-dark md:text-7xl">The Agave Bar</h2>
         <p className="mx-auto mt-5 max-w-xl text-lg leading-relaxed text-on-dark-soft">

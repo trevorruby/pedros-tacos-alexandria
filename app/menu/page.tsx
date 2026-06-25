@@ -14,7 +14,6 @@ export default function MenuPage() {
   return (
     <>
       <PageHeader
-        eyebrow="La Carta"
         title="The Menu"
         subtitle="Lunch favorites, dinner classics, and a full tequila bar."
       />

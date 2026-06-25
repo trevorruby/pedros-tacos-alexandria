@@ -4,6 +4,7 @@ import "./globals.css";
 import { site } from "@/lib/site";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
+import { MobileCTABar } from "@/components/MobileCTABar";
 
 const bodoni = Bodoni_Moda({
   variable: "--font-bodoni",
@@ -58,10 +59,11 @@ export default function RootLayout({
       lang="en"
       className={`${bodoni.variable} ${hanken.variable} h-full`}
     >
-      <body className="min-h-full flex flex-col">
+      <body className="flex min-h-full flex-col pb-[64px] lg:pb-0">
         <Header />
         <main className="flex-1">{children}</main>
         <Footer />
+        <MobileCTABar />
       </body>
     </html>
   );

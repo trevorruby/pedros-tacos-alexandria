@@ -77,7 +77,7 @@ export function Footer() {
 
         {/* Oversized Bodoni sign-off, bleeding to baseline */}
         <div className="pointer-events-none mt-10 -mb-3 select-none overflow-hidden md:mt-16 md:-mb-6">
-          <p className="font-display text-[24vw] font-medium leading-[0.8] tracking-[-0.01em] text-on-dark/95 md:text-[20vw]">
+          <p className="font-display text-[clamp(4rem,22vw,14rem)] font-medium leading-[0.8] tracking-[-0.01em] text-on-dark/95">
             Pedro&rsquo;s
           </p>
         </div>

@@ -23,7 +23,6 @@ export default function AboutPage() {
   return (
     <>
       <PageHeader
-        eyebrow="Nuestra Historia"
         title="Our Story"
         subtitle="New-wave Mexico, right here in Alexandria."
         image="/photos/exterior-wide.jpg"
@@ -96,7 +95,7 @@ export default function AboutPage() {
       </section>
 
       {/* VALUES - numbered hairline editorial list */}
-      <section className="border-t border-line py-16 md:py-20">
+      <section className="border-t border-line py-16 md:py-24">
         <div className="wrap-wide">
           <ul>
             {values.map((v) => (

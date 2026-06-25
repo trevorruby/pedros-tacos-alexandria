@@ -13,7 +13,7 @@ export default function VisitPage() {
   return (
     <>
       <PageHeader
-        eyebrow="Visitanos"
+        eyebrow="Visítanos"
         title="Visit Pedro's"
         subtitle="On N MacArthur Drive in Alexandria. Dine in, take out, or call ahead."
         image="/photos/exterior-sign.jpg"
@@ -27,7 +27,7 @@ export default function VisitPage() {
       </section>
 
       {/* Stay in touch - light band */}
-      <section className="border-t border-line py-16 md:py-20">
+      <section className="border-t border-line py-16 md:py-24">
         <div className="wrap-wide flex flex-col items-start justify-between gap-8 md:flex-row md:items-center">
           <div className="max-w-lg">
             <h2 className="text-4xl text-ink md:text-5xl">See what is cooking</h2>
