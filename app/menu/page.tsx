@@ -19,7 +19,7 @@ export default function MenuPage() {
         subtitle="Lunch favorites, dinner classics, and a full tequila bar."
       />
 
-      <section className="py-14 md:py-20">
+      <section className="py-20 md:py-28">
         <div className="wrap">
           <MenuTabs groups={menu} />
 

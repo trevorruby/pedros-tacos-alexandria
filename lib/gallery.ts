@@ -1,59 +1,63 @@
-/** Curated photos (in /public/photos), alt text verified against actual image
- *  content (the source filenames are not reliable). */
+/** Curated high-resolution photos (in /public/photos), with verified alt text. */
 
 export type Photo = { src: string; alt: string };
 
-export const heroPhoto: Photo = {
-  src: "/photos/hero-table.jpg",
-  alt: "An overhead spread of Pedro's dishes: chips, queso, and a birria bowl.",
-};
-
 /** Home "Las Favoritas" zig-zag feature rail. Prices are real where on the menu;
- *  quesabirria is not on the transcribed lunch menu so it carries no price. */
-export type Feature = { n: string; name: string; desc: string; price?: string; src: string; alt: string };
+ *  quesabirria and flautas are not on the transcribed lunch menu, so no price.
+ *  `portrait` flags a tall source so the frame matches it instead of cropping. */
+export type Feature = {
+  n: string;
+  name: string;
+  desc: string;
+  price?: string;
+  src: string;
+  alt: string;
+  portrait?: boolean;
+};
 
 export const featureRail: Feature[] = [
   {
     n: "01",
-    name: "Fish & Shrimp Tacos",
-    desc: "Three tacos with crisp slaw and chipotle crema, soft or hard shell.",
-    price: "14.99",
-    src: "/photos/tacos.jpg",
-    alt: "Crispy fish tacos topped with slaw.",
+    name: "Street Tacos",
+    desc: "Al pastor and carne on double corn tortillas, with onion, cilantro and lime.",
+    price: "12.99",
+    src: "/photos/street-tacos.jpg",
+    alt: "Street tacos topped with onion and cilantro.",
   },
   {
     n: "02",
     name: "Quesabirria",
     desc: "Griddled birria tacos with melted cheese and rich consommé for dipping.",
-    src: "/photos/nachos.jpg",
+    src: "/photos/quesabirria.jpg",
     alt: "Quesabirria tacos with a side of consommé.",
   },
   {
     n: "03",
-    name: "Smothered Burrito",
-    desc: "A flour tortilla stuffed, then smothered in cheese sauce and red sauce over rice.",
-    price: "12.99",
-    src: "/photos/burrito.jpg",
-    alt: "A smothered burrito served over rice.",
-  },
-  {
-    n: "04",
     name: "Sizzling Fajitas",
     desc: "Chicken, steak, shrimp or the full trio with peppers and onions, served loud.",
     price: "14.99",
-    src: "/photos/fajitas-skillet.jpg",
+    src: "/photos/fajitas.jpg",
     alt: "Sizzling fajitas with grilled meat, peppers and onions.",
+  },
+  {
+    n: "04",
+    name: "Crispy Flautas",
+    desc: "Rolled and fried, finished with crema, cotija and a fresh pico de gallo.",
+    src: "/photos/flautas.jpg",
+    alt: "A plate of crispy flautas with crema and cotija.",
+    portrait: true,
   },
 ];
 
-/** Editorial masonry "Plates" contact sheet. */
+/** Editorial masonry "Plates & Places" contact sheet. Balanced across the room,
+ *  the food, the bar and the cocktails so it does not read as a drink catalog. */
 export const gallery: Photo[] = [
-  { src: "/photos/dining-room.jpg", alt: "The dining room at Pedro's." },
-  { src: "/photos/queso.jpg", alt: "A flight of fresh-squeezed margaritas." },
-  { src: "/photos/enchiladas.jpg", alt: "A sizzling skillet of Mexican favorites." },
-  { src: "/photos/exterior-dusk.jpg", alt: "Pedro's on N MacArthur Drive at dusk." },
-  { src: "/photos/street-tacos.jpg", alt: "The agave bar, pouring tequila and cold beer." },
-  { src: "/photos/margaritas.jpg", alt: "Strawberry and lime margaritas side by side." },
-  { src: "/photos/burger.jpg", alt: "Pedro's Mexican burger with steak fries." },
-  { src: "/photos/staff-drinks.jpg", alt: "A member of the team with fresh margaritas." },
+  { src: "/photos/exterior-wide.jpg", alt: "Pedro's storefront on N MacArthur Drive." },
+  { src: "/photos/bar-tequila.jpg", alt: "The tequila shelf and a round of margaritas." },
+  { src: "/photos/fajitas-alt.jpg", alt: "Fajitas sizzling off the flat-top." },
+  { src: "/photos/marg-sangria.jpg", alt: "A red sangria-style margarita with fresh fruit." },
+  { src: "/photos/street-tacos-alt.jpg", alt: "Street tacos, dressed and ready to eat." },
+  { src: "/photos/bar-beer.jpg", alt: "Cold beer poured at the bar." },
+  { src: "/photos/marg-green.jpg", alt: "A green margarita on the rocks." },
+  { src: "/photos/marg-pink.jpg", alt: "A pink margarita on the rocks." },
 ];

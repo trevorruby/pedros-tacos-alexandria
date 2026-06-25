@@ -15,15 +15,17 @@ export function FeatureRail() {
                 <Image
                   src={f.src}
                   alt={f.alt}
-                  width={1100}
-                  height={825}
+                  width={1200}
+                  height={f.portrait ? 1500 : 900}
                   sizes="(max-width: 768px) 100vw, 50vw"
-                  className="aspect-[4/3] w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                  className={`w-full object-cover transition-transform duration-500 group-hover:scale-[1.03] ${
+                    f.portrait ? "aspect-[4/5]" : "aspect-[4/3]"
+                  }`}
                 />
               </div>
 
               <div className={flip ? "md:order-1 md:pr-6" : "md:pl-6"}>
-                <span className="numeral text-3xl">{f.n}</span>
+                <span className="plate-tag">{f.n} / 04</span>
                 <h3 className="mt-2 inline-block text-4xl md:text-5xl">
                   <span className="bg-gradient-to-r from-terracotta to-terracotta bg-[length:0%_1px] bg-left-bottom bg-no-repeat pb-1 transition-[background-size] duration-300 group-hover:bg-[length:100%_1px]">
                     {f.name}

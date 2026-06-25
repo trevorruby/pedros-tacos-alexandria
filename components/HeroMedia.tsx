@@ -25,7 +25,7 @@ export function HeroMedia({ className = "" }: { className?: string }) {
       muted
       loop
       playsInline
-      preload="auto"
+      preload="none"
       poster="/hero/hero-poster.jpg"
       aria-hidden
     >

@@ -11,7 +11,10 @@ export function RestaurantJsonLd() {
     priceRange: "$$",
     url: site.url,
     telephone: site.phone,
-    image: `${site.url}/photos/hero-table.jpg`,
+    image: [
+      `${site.url}/photos/exterior-wide.jpg`,
+      `${site.url}/photos/street-tacos.jpg`,
+    ],
     hasMenu: `${site.url}/menu`,
     address: {
       "@type": "PostalAddress",

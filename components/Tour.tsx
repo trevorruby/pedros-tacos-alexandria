@@ -29,7 +29,7 @@ export function Tour() {
       {/* Fallback poster (covered by the tour iframe when it loads) */}
       <div
         className="absolute inset-0 bg-cover bg-center opacity-50"
-        style={{ backgroundImage: "url(/photos/dining-room.jpg)" }}
+        style={{ backgroundImage: "url(/photos/bar-tequila.jpg)" }}
         aria-hidden
       />
       <div

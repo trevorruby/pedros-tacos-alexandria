@@ -21,11 +21,11 @@ export function DarkAgaveBar() {
     <section ref={ref} className="relative overflow-hidden bg-charcoal py-24 text-on-dark md:py-32">
       {/* edge slivers bleeding in */}
       <div className="pointer-events-none absolute inset-y-0 left-0 hidden w-[11%] opacity-60 lg:block">
-        <Image src="/photos/margarita.jpg" alt="" fill sizes="11vw" className="object-cover" />
+        <Image src="/photos/margarita.jpg" alt="" fill sizes="11vw" className="object-cover" />{/* strawberry margarita */}
         <div className="absolute inset-0 bg-gradient-to-r from-charcoal/30 to-charcoal" />
       </div>
       <div className="pointer-events-none absolute inset-y-0 right-0 hidden w-[11%] opacity-60 lg:block">
-        <Image src="/photos/margarita-orange.jpg" alt="" fill sizes="11vw" className="object-cover" />
+        <Image src="/photos/margarita-jalapeno.jpg" alt="" fill sizes="11vw" className="object-cover" />
         <div className="absolute inset-0 bg-gradient-to-l from-charcoal/30 to-charcoal" />
       </div>
 
@@ -44,8 +44,8 @@ export function DarkAgaveBar() {
           className="mx-auto mt-12 max-w-2xl overflow-hidden rounded-card border border-agave/70"
         >
           <Image
-            src="/photos/queso.jpg"
-            alt="A flight of fresh-squeezed margaritas at the bar."
+            src="/photos/margaritas.jpg"
+            alt="A pair of fresh-squeezed margaritas at the bar."
             width={1100}
             height={825}
             sizes="(max-width: 768px) 100vw, 42rem"

@@ -16,8 +16,8 @@ export default function VisitPage() {
         eyebrow="Visitanos"
         title="Visit Pedro's"
         subtitle="On N MacArthur Drive in Alexandria. Dine in, take out, or call ahead."
-        image="/photos/exterior-dusk.jpg"
-        imageAlt="Pedro's Tacos & Tequila Bar at dusk."
+        image="/photos/exterior-sign.jpg"
+        imageAlt="Pedro's Tacos & Tequila Bar sign on N MacArthur Drive."
       />
 
       <section className="py-20 md:py-28">

@@ -26,8 +26,8 @@ export default function AboutPage() {
         eyebrow="Nuestra Historia"
         title="Our Story"
         subtitle="New-wave Mexico, right here in Alexandria."
-        image="/photos/street-tacos.jpg"
-        imageAlt="Inside Pedro's Tacos & Tequila Bar."
+        image="/photos/exterior-wide.jpg"
+        imageAlt="Pedro's Tacos & Tequila Bar storefront on N MacArthur Drive."
       />
 
       {/* STORY */}
@@ -71,10 +71,10 @@ export default function AboutPage() {
           <Reveal delay={0.06}>
             <div className="grid grid-cols-2 gap-4">
               {[
-                { src: "/photos/staff-b.jpg", alt: "A member of the Pedro's team.", tag: "Pl.02" },
-                { src: "/photos/margarita.jpg", alt: "A fresh margarita from the bar.", tag: "Pl.03" },
-                { src: "/photos/nachos.jpg", alt: "Quesabirria tacos, ready to share.", tag: "Pl.04" },
-                { src: "/photos/dining-room.jpg", alt: "The dining room at Pedro's.", tag: "Pl.05" },
+                { src: "/photos/quesabirria.jpg", alt: "Quesabirria tacos with rich consommé.", tag: "Pl.02" },
+                { src: "/photos/marg-mango.jpg", alt: "A bright mango-orange margarita.", tag: "Pl.03" },
+                { src: "/photos/flautas.jpg", alt: "Crispy flautas with crema and cotija.", tag: "Pl.04" },
+                { src: "/photos/marg-green.jpg", alt: "A green margarita on the rocks.", tag: "Pl.05" },
               ].map((img, i) => (
                 <figure key={img.src} className={i % 2 === 1 ? "mt-8" : ""}>
                   <div className="overflow-hidden border border-line">
@@ -116,7 +116,7 @@ export default function AboutPage() {
       {/* 360 TOUR */}
       <section className="border-t border-line py-20 md:py-28">
         <div className="wrap-wide">
-          <SectionHeading numeral="06" title="Step inside" intro="Spin around our dining room and bar with the 360-degree tour before you visit." />
+          <SectionHeading numeral="02" title="Step inside" intro="Spin around our dining room and bar with the 360-degree tour before you visit." />
           <div className="mt-10">
             <Tour />
             <p className="plate-tag mt-3">Pl.06 &middot; The room</p>

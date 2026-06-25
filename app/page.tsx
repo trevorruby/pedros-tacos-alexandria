@@ -26,14 +26,6 @@ export default function HomePage() {
           <span className="absolute inset-y-0 left-0 z-10 w-px bg-line/70" aria-hidden />
         </div>
 
-        {/* vertical folio in far-left margin */}
-        <span
-          className="absolute left-3 top-1/2 hidden -translate-y-1/2 -rotate-90 text-[0.66rem] font-semibold uppercase tracking-[0.35em] text-ink-soft lg:block"
-          aria-hidden
-        >
-          Pedro&rsquo;s &middot; Est. Alexandria
-        </span>
-
         <div className="wrap-wide relative flex min-h-[86vh] items-center pt-[76px] md:min-h-[92vh]">
           <div className="w-full lg:w-[56%]">
             {/* mobile photo band */}
@@ -110,17 +102,17 @@ export default function HomePage() {
             <figure>
               <div className="overflow-hidden border border-line">
                 <Image
-                  src="/photos/interior-sign.jpg"
-                  alt="A fresh drink in front of the Pedro's wall sign."
-                  width={900}
-                  height={1100}
+                  src="/photos/exterior-sign.jpg"
+                  alt="Pedro's storefront and sign on N MacArthur Drive."
+                  width={903}
+                  height={1206}
                   sizes="(max-width: 1024px) 100vw, 34vw"
                   className="aspect-[4/5] w-full object-cover"
                 />
               </div>
               <figcaption className="plate-tag mt-3">Pl.01 &middot; The house</figcaption>
               <p className="mt-6 border-l border-agave/50 pl-5 font-display text-2xl italic leading-snug text-ink md:text-[1.75rem]">
-                We grill, simmer, and pour everything in-house.
+                Service where everyone remembers your name.
               </p>
             </figure>
           </Reveal>
@@ -137,7 +129,7 @@ export default function HomePage() {
           <div className="mt-16 text-center">
             <Link href="/menu" className="btn btn-ghost">
               See the Full Menu
-              <ArrowRight weight="bold" size={15} />
+              <ArrowRight className="btn-arrow" weight="bold" size={15} />
             </Link>
           </div>
         </div>
@@ -149,7 +141,7 @@ export default function HomePage() {
       {/* MARTES + SALSAS - light typographic band */}
       <section className="relative overflow-hidden border-t border-line py-20 md:py-28">
         <div className="pointer-events-none absolute -left-10 bottom-0 hidden h-2/3 w-[36%] opacity-[0.07] lg:block">
-          <Image src="/photos/fajitas-skillet.jpg" alt="" fill sizes="36vw" className="object-cover" />
+          <Image src="/photos/street-tacos-alt.jpg" alt="" fill sizes="36vw" className="object-cover" />
         </div>
         <div className="wrap-wide relative grid gap-12 md:grid-cols-2 md:gap-16">
           <div className="md:border-r md:border-line md:pr-16">
