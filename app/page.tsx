@@ -1,11 +1,10 @@
 import Link from "next/link";
 import Image from "next/image";
-import { ForkKnife, NavigationArrow, ArrowRight } from "@phosphor-icons/react/dist/ssr";
+import { ForkKnife, NavigationArrow, ArrowRight, Phone } from "@phosphor-icons/react/dist/ssr";
 import { site } from "@/lib/site";
 import { gallery } from "@/lib/gallery";
 import { SectionHeading } from "@/components/SectionHeading";
 import { HoursLocation } from "@/components/HoursLocation";
-import { HeroMedia } from "@/components/HeroMedia";
 import { QuickInfo } from "@/components/QuickInfo";
 import { FeatureRail } from "@/components/FeatureRail";
 import { DarkAgaveBar } from "@/components/DarkAgaveBar";
@@ -19,43 +18,29 @@ export default function HomePage() {
     <>
       <RestaurantJsonLd />
 
-      {/* MASTHEAD HERO - asymmetric split, full-bleed video, crossing-letter type */}
-      <section className="relative -mt-[76px] overflow-hidden">
-        <div className="absolute inset-y-0 right-0 hidden w-[44%] lg:block">
-          <HeroMedia />
-          <span className="absolute inset-y-0 left-0 z-10 w-px bg-line/70" aria-hidden />
-        </div>
-
-        <div className="wrap-wide relative flex min-h-[80vh] items-center pt-[76px] md:min-h-[90vh]">
-          <div className="w-full lg:w-[56%]">
-            <div className="relative -mx-6 mb-8 h-[32vh] overflow-hidden sm:-mx-10 sm:h-[40vh] lg:hidden">
-              <HeroMedia />
-            </div>
-
-            <p className="eyebrow">Mexican Kitchen &amp; Tequila Bar &middot; Alexandria, LA</p>
-
-            <h1 className="relative z-20 mt-4 text-[clamp(3.25rem,11vw,8.5rem)] leading-[0.88] text-ink lg:-mr-[4%] lg:text-right xl:-mr-[7%]">
-              <span className="relative inline-block">
-                <span
-                  className="pointer-events-none absolute right-2 top-1/2 -z-10 hidden h-[135%] w-52 -translate-y-1/2 translate-x-1/4 rounded-full bg-[radial-gradient(closest-side,rgba(46,64,52,0.6),transparent)] blur-md lg:block"
-                  aria-hidden
-                />
-                Pedro<span className="text-terracotta">&rsquo;s</span>
-              </span>
+      {/* HERO - split editorial, food-led */}
+      <section className="relative overflow-hidden border-b border-line">
+        <div className="wrap-wide grid items-center gap-10 py-10 md:py-14 lg:grid-cols-[1.04fr_1fr] lg:gap-16 lg:py-20">
+          {/* COPY */}
+          <div className="order-2 lg:order-1">
+            <svg viewBox="0 0 128 13" width="116" height="12" className="block text-terracotta" aria-hidden role="presentation">
+              {Array.from({ length: 8 }).map((_, i) => (
+                <polygon key={i} points={`${i * 16},0 ${i * 16 + 16},0 ${i * 16 + 8},13`} fill="currentColor" />
+              ))}
+            </svg>
+            <p className="eyebrow mt-4">Issue No.01 &middot; Cocina Mexicana + Tequila Bar</p>
+            <h1 className="mt-4 text-pretty text-[clamp(2.25rem,5.4vw,4.25rem)] leading-[1.02] text-ink">
+              Alexandria&rsquo;s Tacos, Tequila &amp;{" "}
+              <span className="italic text-terracotta">New-Wave</span> Mexican Kitchen
             </h1>
-
-            <p className="mt-6 max-w-lg font-display text-2xl italic leading-tight text-ink md:text-3xl">
-              Tacos, fresh-squeezed margaritas &amp; new-wave Mexico.
+            <p className="mt-5 max-w-xl text-lg leading-relaxed text-ink-soft">
+              Made-here sauces, sizzling plates, fresh margaritas, and Chicano-inspired
+              atmosphere on N MacArthur Drive.
             </p>
-            <p className="mt-3 max-w-md text-base leading-relaxed text-ink-soft">
-              Street tacos, sizzling fajitas, and made-here sauces, served like family on
-              N MacArthur Drive.
-            </p>
-
-            <div className="mt-8 flex flex-wrap items-center gap-3">
+            <div className="mt-7 flex flex-wrap items-center gap-3">
               <Link href="/menu" className="btn btn-primary">
                 <ForkKnife weight="fill" size={16} />
-                View Menu
+                View the Menu
               </Link>
               <a
                 href={site.directionsUrl}
@@ -66,6 +51,38 @@ export default function HomePage() {
                 <NavigationArrow weight="fill" size={16} className="text-terracotta" />
                 Get Directions
               </a>
+            </div>
+            <a
+              href={site.phoneHref}
+              className="link-slide mt-4 inline-flex items-center gap-2 text-sm font-semibold uppercase tracking-[0.14em] text-terracotta-deep"
+            >
+              <Phone weight="fill" size={14} />
+              Call to Order &middot; {site.phone}
+            </a>
+          </div>
+
+          {/* IMAGE COLLAGE - food star + exterior authenticity card */}
+          <div className="relative order-1 lg:order-2">
+            <div className="overflow-hidden rounded-frame border border-line shadow-lift">
+              <Image
+                src="/photos/street-tacos.jpg"
+                alt="Street tacos with al pastor, onion and cilantro at Pedro's."
+                width={1200}
+                height={900}
+                priority
+                sizes="(max-width: 1024px) 100vw, 50vw"
+                className="aspect-[4/3] w-full object-cover"
+              />
+            </div>
+            <div className="absolute -bottom-7 -left-7 hidden w-44 overflow-hidden rounded-frame border-4 border-bg shadow-lift lg:block">
+              <Image
+                src="/photos/exterior-sign.jpg"
+                alt="Pedro's storefront sign on N MacArthur Drive."
+                width={360}
+                height={480}
+                sizes="11rem"
+                className="aspect-[3/4] w-full object-cover"
+              />
             </div>
           </div>
         </div>
