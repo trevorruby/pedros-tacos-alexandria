@@ -2,9 +2,10 @@ import Link from "next/link";
 import Image from "next/image";
 import { ForkKnife, NavigationArrow, ArrowRight } from "@phosphor-icons/react/dist/ssr";
 import { site } from "@/lib/site";
-import { heroPhoto, gallery } from "@/lib/gallery";
+import { gallery } from "@/lib/gallery";
 import { SectionHeading } from "@/components/SectionHeading";
 import { HoursLocation } from "@/components/HoursLocation";
+import { HeroMedia } from "@/components/HeroMedia";
 import { FeatureRail } from "@/components/FeatureRail";
 import { DarkAgaveBar } from "@/components/DarkAgaveBar";
 import { Reveal } from "@/components/Reveal";
@@ -21,8 +22,8 @@ export default function HomePage() {
       <section className="relative -mt-[76px] overflow-hidden">
         {/* desktop right photo, bled to edge */}
         <div className="absolute inset-y-0 right-0 hidden w-[44%] lg:block">
-          <Image src={heroPhoto.src} alt={heroPhoto.alt} fill priority sizes="44vw" className="object-cover" />
-          <span className="absolute inset-y-0 left-0 w-px bg-line/70" aria-hidden />
+          <HeroMedia />
+          <span className="absolute inset-y-0 left-0 z-10 w-px bg-line/70" aria-hidden />
         </div>
 
         {/* vertical folio in far-left margin */}
@@ -37,7 +38,7 @@ export default function HomePage() {
           <div className="w-full lg:w-[56%]">
             {/* mobile photo band */}
             <div className="relative -mx-6 mb-8 h-[42vh] overflow-hidden sm:-mx-10 lg:hidden">
-              <Image src={heroPhoto.src} alt={heroPhoto.alt} fill priority sizes="100vw" className="object-cover" />
+              <HeroMedia />
             </div>
 
             <p className="eyebrow">Issue No.01 &middot; Cocina Mexicana + Tequila Bar</p>
